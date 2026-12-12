@@ -27,26 +27,42 @@
         .lot-line { margin-top: 6px; font-weight: 700; font-size: 1.05rem; }
         .site-line { font-size: 0.75rem; margin-top: 8px; color: #333; }
 
-      @page { size: 3.988in 2in; margin: 0; }
+     @page {
+    size: 4in 4in;
+    margin: 0;
+}
 @media print {
-    html, body { background: white; padding: 0; margin: 0; }
+    html, body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        width: 4in;
+    }
     .controls-card, .no-print { display: none !important; }
     .label-sheet { display: block; gap: 0; }
     .dispatch-label {
-        width: 3.9in; height: 1.9in;
-        margin: 0.04in auto; padding: 0.06in 0.12in;
-        border-radius: 8px;
+        width: 3.76in;
+        height: 3.76in;
+        margin: 0.12in auto;
+        padding: 0.24in 0.22in;
+        border: 2px solid #000;
+        border-radius: 10px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         overflow: hidden;
-        break-inside: avoid; page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-inside: avoid;
         page-break-after: always;
     }
     .dispatch-label:last-child { page-break-after: auto; }
-    .dispatch-label h5 { font-size: 14px; margin-bottom: 0; }
-    .dispatch-label h6 { font-size: 12px; margin-bottom: 3px; }
-    .weight-row { font-size: 11px; margin-bottom: 0; }
-    .invoice-line { font-size: 11px; margin-top: 3px; }
-    .lot-line { font-size: 11px !important; margin-top: 2px; }
-    .site-line { font-size: 9px; margin-top: 2px; }
+    .dispatch-label h5 { font-size: 20px; margin-bottom: 2px; }
+    .dispatch-label h6 { font-size: 16px; margin-bottom: 10px; }
+    .weight-row { font-size: 15px; margin-bottom: 4px; }
+    .invoice-line { font-size: 15px; margin-top: 8px; }
+    .lot-line { font-size: 15px !important; margin-top: 4px; }
+    .site-line { font-size: 12px; margin-top: 8px; }
 }
     </style>
     <div th:replace="~{fragments/pwa-head :: pwaHead}"></div>

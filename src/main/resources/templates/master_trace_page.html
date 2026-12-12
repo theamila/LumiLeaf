@@ -149,75 +149,102 @@
         .lightbox-overlay img { max-width:90vw; max-height:90vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
         .lightbox-close { position:absolute; top:20px; right:30px; color:white; font-size:2.2rem; cursor:pointer; background:none; border:none; line-height:1; }
 
-        /* Print styles */
-        @media print {
-            body { background-color: white !important; }
-            .detailed-data, .btn, .trace-warning { display:none !important; }
+  /* Print styles — sized for 4in x 4in thermal label */
+@page {
+    size: 4in 4in;
+    margin: 0;
+}
+@media print {
+    html, body {
+        background-color: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 4in !important;
+        height: 4in !important;
+        overflow: hidden !important;
+    }
+    .detailed-data, .btn, .trace-warning { display: none !important; }
 
-            /* Strip the note-frame down to just a container for the QR block */
-            .note-frame {
-                border: none !important;
-                box-shadow: none !important;
-                background: white !important;
-                padding: 0 !important;
-            }
+    /* Strip the note-frame down to a 4x4 container */
+    .note-frame {
+        border: none !important;
+        box-shadow: none !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 4in !important;
+        height: 4in !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
 
-            /* Hide everything in the header except the QR box */
-            .invoice-left,
-            .invoice-meta,
-            .small.text-white-50,
-            .invoice-header h1 {
-                display: none !important;
-            }
+    /* Hide everything in the header except the QR box */
+    .invoice-left,
+    .invoice-meta,
+    .small.text-white-50,
+    .invoice-header h1,
+    .note-frame > h5,
+    .trace-card,
+    .note-frame > .text-center {
+        display: none !important;
+    }
 
-            /* Hide the order line items heading and all trace cards */
-            .note-frame > h5,
-            .trace-card {
-                display: none !important;
-            }
+    /* Center the header (now containing only the QR box) on the label */
+    .invoice-header {
+        color: black !important;
+        background: white !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
 
-            /* Hide the print button itself */
-            .note-frame > .text-center {
-                display: none !important;
-            }
+    /* QR box sized for a 4in x 4in label */
+    .qr-box {
+        border: 2px solid #000 !important;
+        border-radius: 10px !important;
+        padding: 0.16in !important;
+        background: white !important;
+        width: 3.76in !important;
+        height: 3.76in !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 
-            /* Center the header (now containing only the QR box) on the page */
-            .invoice-header {
-                color: black !important;
-                background: white !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-            }
+    .print-only-badge {
+        display: block !important;
+        font-weight: 800;
+        font-size: 16px !important;
+        line-height: 1.2 !important;
+        color: #198754;
+        margin: 0 !important;
+    }
 
-            /* QR box becomes the entire printed page content */
-            .qr-box {
-                border: 2px solid #000 !important;
-                border-radius: 10px !important;
-                padding: 16px !important;
-                background: white !important;
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                gap: 10px !important;
-            }
+    .qr-box img {
+        width: 2.75in !important;
+        height: 2.75in !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
 
-            .print-only-badge {
-                display: block !important;
-                font-weight: 800;
-                font-size: 1rem;
-                color: #198754;
-            }
-
-            .qr-box img {
-                width: 4in !important;
-                height: 4in !important;
-            }
-        }
+    .qr-box .mt-1 {
+        margin-top: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+    }
+}
 
         /* small helpers */
         .small-muted { color: var(--muted); font-size: 0.86rem; }
