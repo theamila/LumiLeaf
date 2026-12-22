@@ -1226,20 +1226,16 @@ public class QAController {
         double bm = safeParse(params.get("bm"));
         double bp = safeParse(params.get("bp"));
         double refusedTea = safeParse(params.get("refusedTea"));
+        double gtBopf = safeParse(params.get("gtBopf"));
+        double gtOp = safeParse(params.get("gtOp"));
+        double gtOpa = safeParse(params.get("gtOpa"));
 
-        double[] targets = {op1, opa, bop1, pekoe, bop, bopf, eb, ffsp, ffexs, bop1a, dust, bm, bp, refusedTea};
-        double targetSum = 0.0;
+        double[] targets = {op1, opa, bop1, pekoe, bop, bopf, eb, ffsp, ffexs, bop1a, dust, bm, bp, refusedTea, gtBopf, gtOp, gtOpa};
         for (double t : targets) {
             if (t < 0) {
                 ra.addFlashAttribute("error", "Failed: Target grade quantities cannot be negative.");
                 return "redirect:/transactions";
             }
-            targetSum += t;
-        }
-        if (Math.abs(round(targetSum) - round(sourceQty)) > 0.01) {
-            ra.addFlashAttribute("error", "Failed: Distributed total (" + round(targetSum)
-                    + "kg) must match removed quantity (" + round(sourceQty) + "kg).");
-            return "redirect:/transactions";
         }
 
         Map<String, Double> lotStock = getStockLotsForGrade(sourceGrade);
@@ -1277,6 +1273,9 @@ public class QAController {
         tx.setBm(round(bm));
         tx.setBp(round(bp));
         tx.setRefusedTea(round(refusedTea));
+        tx.setGtBopf(round(gtBopf));
+        tx.setGtOp(round(gtOp));
+        tx.setGtOpa(round(gtOpa));
 
         txRepo.save(tx);
         return "redirect:/transactions?success";

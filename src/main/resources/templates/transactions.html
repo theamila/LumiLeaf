@@ -176,42 +176,45 @@
         /* ── Card ── */
         .card-panel {
             background: var(--white);
-            border-radius: 20px;
-            border: 1px solid var(--border);
+            border-radius: 18px;
+            border: 1px solid #dce9e1;
             overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
-            margin-bottom: 24px;
+            box-shadow: 0 6px 24px rgba(17, 27, 20, 0.045);
+            margin-bottom: 22px;
         }
         .card-header-bar {
-            background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
-            padding: 20px 28px;
+            background: linear-gradient(135deg, #f6fbf8 0%, #edf6f1 100%);
+            border-bottom: 1px solid #dce9e1;
+            padding: 16px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
         .card-header-bar .ch-title {
-            font-family: 'DM Serif Display', serif;
-            color: white;
-            font-size: 1.1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            color: var(--green-deep);
+            font-size: 1.02rem;
+            letter-spacing: -0.1px;
         }
         .card-header-bar .ch-sub {
-            color: rgba(255,255,255,0.55);
-            font-size: 0.75rem;
+            color: var(--slate);
+            font-size: 0.78rem;
             font-weight: 500;
             margin-top: 2px;
         }
         .step-pill {
-            background: rgba(255,255,255,0.15);
+            background: var(--green-deep);
             color: white;
-            width: 34px; height: 34px;
-            border-radius: 50%;
+            width: 30px; height: 30px;
+            border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-weight: 700;
-            font-size: 0.9rem;
-            border: 2px solid rgba(255,255,255,0.25);
+            font-size: 0.85rem;
             flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(26, 74, 53, 0.2);
         }
-        .card-body-pad { padding: 28px; }
+        .card-body-pad { padding: 24px; }
 
         /* ── Form Controls ── */
         label.field-label {
@@ -294,6 +297,18 @@
             background: white;
             box-shadow: 0 0 0 3px rgba(63,161,122,0.1);
         }
+        .grade-tile.has-value {
+            border-color: var(--green-bright);
+            background: var(--green-pale);
+            box-shadow: 0 2px 10px rgba(63,161,122,0.12);
+        }
+        .grade-tile.gt-tile {
+            border-color: #b7e4c7;
+            background: #f2fbf6;
+        }
+        .grade-tile.gt-tile label {
+            color: var(--green-mid);
+        }
         .grade-tile::before {
             content: '';
             position: absolute;
@@ -375,7 +390,61 @@
             border-radius: 20px;
         }
         .balance-status-indicator.ok { background: var(--green-light); color: var(--green-mid); }
+        .balance-status-indicator.info { background: #e0f2fe; color: #0369a1; }
         .balance-status-indicator.bad { background: #fce8e6; color: var(--red-soft); }
+        .btn-clear-targets {
+            background: white;
+            color: var(--slate);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-clear-targets:hover { background: #fce8e6; color: var(--red-soft); border-color: #f5c2be; }
+        .grade-section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .gt-section-box {
+            background: #f4fbf7;
+            border: 1px dashed #b7e4c7;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+        .source-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+        .selected-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--slate);
+        }
+        .selected-chip strong { color: var(--green-deep); font-weight: 800; }
 
         /* ── Submit Button ── */
         .btn-confirm {
@@ -614,26 +683,29 @@
 
             <!-- Officer Assignment Card -->
             <div class="card-panel mb-4">
-                <div class="card-header-bar">
-                    <div>
-                        <div class="ch-title">Officer on Duty</div>
-                        <div class="ch-sub">Select the QA officer handling this transaction</div>
-                    </div>
-                    <i class="fas fa-user-shield" style="color:rgba(255,255,255,0.3); font-size:1.4rem;"></i>
-                </div>
-                <div class="card-body-pad">
-                    <div class="row g-3">
-                        <div class="col-md-5">
-                            <label class="field-label">QA Officer</label>
-                            <div class="officer-select-wrap">
-                                <i class="fas fa-user icon-prefix"></i>
-                                <input type="text" name="officer" id="officerSelect" class="form-control" placeholder="Type officer name" required>
+                <div class="card-body-pad" style="padding: 18px 24px;">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-3">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div style="width:34px; height:34px; border-radius:10px; background:var(--green-pale); color:var(--green-deep); display:flex; align-items:center; justify-content:center;">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight:700; font-size:0.92rem; color:var(--green-deep);">Officer on Duty</div>
+                                    <div style="font-size:0.74rem; color:var(--mist);">QA handler</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-7 d-flex align-items-end">
-                            <div id="officerPreview" class="d-flex align-items-center gap-3 p-3 rounded-3" style="background:var(--surface); border: 1.5px solid var(--border); width:100%; min-height:54px;">
+                        <div class="col-md-5">
+                            <div class="officer-select-wrap">
+                                <i class="fas fa-user icon-prefix"></i>
+                                <input type="text" name="officer" id="officerSelect" class="form-control" placeholder="Type QA officer name..." required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="officerPreview" class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background:var(--surface); border: 1.5px solid var(--border); min-height:48px;">
                                 <div id="previewAvatar" class="officer-avatar" style="display:none;">--</div>
-                                <div id="previewName" style="font-weight:600; color:var(--mist); font-size:0.9rem;">No officer selected</div>
+                                <div id="previewName" style="font-weight:600; color:var(--mist); font-size:0.86rem;">No officer selected</div>
                             </div>
                         </div>
                     </div>
@@ -643,21 +715,21 @@
             <!-- Source Grade Card -->
             <div class="card-panel mb-4">
                 <div class="card-header-bar">
-                    <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
                         <div class="step-pill">1</div>
                         <div>
                             <div class="ch-title">Source Grade — Deduct From</div>
-                            <div class="ch-sub">Select the grade to convert and the quantity to remove</div>
+                            <div class="ch-sub">Select the grade, source lot, and quantity to convert</div>
                         </div>
                     </div>
-                    <i class="fas fa-minus-circle" style="color:#f87171; font-size:1.4rem;"></i>
+                    <span style="background:#fce8e6; color:var(--red-soft); font-size:0.72rem; font-weight:700; padding:5px 12px; border-radius:20px;">
+                        <i class="fas fa-minus-circle me-1"></i> Deduction
+                    </span>
                 </div>
                 <div class="card-body-pad">
                     <div class="row g-3">
-                        <div class="col-md-5">
-                            <label class="field-label">
-                                Grade to Convert
-                            </label>
+                        <div class="col-md-4">
+                            <label class="field-label">Grade to Convert</label>
                             <select name="sourceGrade" id="sourceGrade" class="form-select" required>
                                 <option value="">— Select Grade —</option>
                                 <option value="OP1">OP1 — Orange Pekoe 1</option>
@@ -674,29 +746,33 @@
                                 <option value="BM">BM — Broken Mixed</option>
                                 <option value="BP">BP — Broken Pekoe</option>
                                 <option value="REFUSEDTEA">REFUSE — Refused Tea</option>
+                                <option value="GT BOPF">GT BOPF — Green Tea BOPF</option>
+                                <option value="GT OP">GT OP — Green Tea OP</option>
+                                <option value="GT OPA">GT OPA — Green Tea OPA</option>
                             </select>
-                            <div id="stockPill" class="stock-pill mt-2">
-                                <i class="fas fa-box"></i>
-                                Available: <strong id="availableAmount">0.00</strong> KG
-                            </div>
-                            <!-- NEW -->
-                            <label class="field-label mt-3">Source Lot</label>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="field-label">Source Lot</label>
                             <select name="sourceLotNumber" id="sourceLot" class="form-select" required disabled>
                                 <option value="">— Select Grade First —</option>
                             </select>
                         </div>
-                        <div class="col-md-5">
+                        <div class="col-md-4">
                             <label class="field-label">Quantity to Remove (KG)</label>
                             <div class="input-group">
                                 <input type="number" step="0.01" name="sourceQty" id="sourceQty" class="form-control" placeholder="0.00" required>
                                 <button class="btn-max" type="button" id="btnMax">MAX</button>
                             </div>
                         </div>
-                        <div class="col-md-2 d-flex align-items-end">
-                            <div style="width:100%; text-align:center; padding:12px 8px; background:var(--surface); border-radius:12px; border:1.5px dashed var(--border);">
-                                <div style="font-size:0.65rem; font-weight:700; color:var(--mist); text-transform:uppercase; letter-spacing:0.8px;">Selected</div>
-                                <div id="selectedGradeBig" style="font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--green-deep); margin-top:2px;">—</div>
-                            </div>
+                    </div>
+                    <div class="source-meta-bar">
+                        <div class="selected-chip">
+                            <span>Selected Grade:</span>
+                            <strong id="selectedGradeBig">—</strong>
+                        </div>
+                        <div id="stockPill" class="stock-pill">
+                            <i class="fas fa-box"></i>
+                            Available in Lot: <strong id="availableAmount">0.00</strong> KG
                         </div>
                     </div>
                 </div>
@@ -705,49 +781,61 @@
             <!-- Target Grades Card -->
             <div class="card-panel mb-4">
                 <div class="card-header-bar">
-                    <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
                         <div class="step-pill">2</div>
                         <div>
                             <div class="ch-title">Target Grades — Distribute Into</div>
-                            <div class="ch-sub">Allocate the converted weight across target grades</div>
+                            <div class="ch-sub">Allocate the converted weight across black or green tea grades</div>
                         </div>
                     </div>
-                    <i class="fas fa-plus-circle" style="color:#6ee7b7; font-size:1.4rem;"></i>
+                    <button type="button" class="btn-clear-targets" onclick="clearTargetInputs()">
+                        <i class="fas fa-eraser me-1"></i> Clear All
+                    </button>
                 </div>
                 <div class="card-body-pad">
-                    <div class="grade-grid mb-5">
-                        <div class="grade-tile"><label>OP1</label><input type="number" step="0.01" name="op1" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>OPA</label><input type="number" step="0.01" name="opa" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BOP1</label><input type="number" step="0.01" name="bop1" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>PEKOE</label><input type="number" step="0.01" name="pekoe" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BOP</label><input type="number" step="0.01" name="bop" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BOPF</label><input type="number" step="0.01" name="bopf" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>EB</label><input type="number" step="0.01" name="eb" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>FFSP</label><input type="number" step="0.01" name="ffsp" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>FFEXS</label><input type="number" step="0.01" name="ffexs" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BOP1A</label><input type="number" step="0.01" name="bop1a" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>DUST</label><input type="number" step="0.01" name="dust" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BM</label><input type="number" step="0.01" name="bm" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>BP</label><input type="number" step="0.01" name="bp" class="form-control target-qty"></div>
-                        <div class="grade-tile"><label>REFUSE</label><input type="number" step="0.01" name="refusedTea" class="form-control target-qty"></div>
+                    <div class="grade-section-label"><i class="fas fa-mug-hot text-success"></i> Black Tea Grades</div>
+                    <div class="grade-grid mb-4">
+                        <div class="grade-tile"><label>OP1</label><input type="number" step="0.01" min="0" name="op1" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>OPA</label><input type="number" step="0.01" min="0" name="opa" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BOP1</label><input type="number" step="0.01" min="0" name="bop1" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>PEKOE</label><input type="number" step="0.01" min="0" name="pekoe" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BOP</label><input type="number" step="0.01" min="0" name="bop" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BOPF</label><input type="number" step="0.01" min="0" name="bopf" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>EB</label><input type="number" step="0.01" min="0" name="eb" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>FFSP</label><input type="number" step="0.01" min="0" name="ffsp" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>FFEXS</label><input type="number" step="0.01" min="0" name="ffexs" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BOP1A</label><input type="number" step="0.01" min="0" name="bop1a" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>DUST</label><input type="number" step="0.01" min="0" name="dust" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BM</label><input type="number" step="0.01" min="0" name="bm" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>BP</label><input type="number" step="0.01" min="0" name="bp" class="form-control target-qty" placeholder="0.00"></div>
+                        <div class="grade-tile"><label>REFUSE</label><input type="number" step="0.01" min="0" name="refusedTea" class="form-control target-qty" placeholder="0.00"></div>
                     </div>
 
-                    <!-- Balance Strip -->
+                    <div class="gt-section-box">
+                        <div class="grade-section-label" style="color:var(--green-mid);"><i class="fas fa-leaf"></i> Green Tea Grades</div>
+                        <div class="grade-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                            <div class="grade-tile gt-tile"><label>GT BOPF</label><input type="number" step="0.01" min="0" name="gtBopf" class="form-control target-qty" placeholder="0.00"></div>
+                            <div class="grade-tile gt-tile"><label>GT OP</label><input type="number" step="0.01" min="0" name="gtOp" class="form-control target-qty" placeholder="0.00"></div>
+                            <div class="grade-tile gt-tile"><label>GT OPA</label><input type="number" step="0.01" min="0" name="gtOpa" class="form-control target-qty" placeholder="0.00"></div>
+                        </div>
+                    </div>
+
+                    <!-- Distribution Summary Strip (informational only — no exact match required) -->
                     <div class="balance-strip mb-4" style="display:none;">
                         <div>
-                            <div class="balance-label">Mass Balance Verification</div>
-                            <div style="font-size:0.82rem; color:var(--slate); font-weight:500; margin-top:4px;">Distributed weight must match source quantity exactly</div>
+                            <div class="balance-label">Distribution Summary</div>
+                            <div style="font-size:0.82rem; color:var(--slate); font-weight:500; margin-top:4px;">Live comparison of distributed weight vs. removed quantity</div>
                         </div>
                         <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
                             <div class="balance-nums">
-                                <span id="calcTotal" class="bal-current bad">0.00</span>
+                                <span id="calcTotal" class="bal-current ok">0.00</span>
                                 <span class="bal-sep">/</span>
                                 <span id="requiredTotal" class="bal-target">0.00</span>
                                 <span class="bal-unit">KG</span>
                             </div>
-                            <div id="balanceIndicator" class="balance-status-indicator bad">
-                                <i class="fas fa-times-circle"></i>
-                                Mismatch
+                            <div id="balanceIndicator" class="balance-status-indicator ok">
+                                <i class="fas fa-check-circle"></i>
+                                Balanced
                             </div>
                         </div>
                     </div>
@@ -788,7 +876,7 @@
                     <tbody>
                     <!-- Thymeleaf rows -->
                     <tr th:each="tx : ${transactions}"
-                        th:with="totalDist=${(tx.op1 ?: 0) + (tx.opa ?: 0) + (tx.bop1 ?: 0) + (tx.pekoe ?: 0) + (tx.bop ?: 0) + (tx.bopf ?: 0) + (tx.eb ?: 0) + (tx.ffsp ?: 0) + (tx.ffexs ?: 0) + (tx.bop1A ?: 0) + (tx.dust ?: 0) + (tx.bm ?: 0) + (tx.bp ?: 0) + (tx.refusedTea ?: 0)},
+                        th:with="totalDist=${(tx.op1 ?: 0) + (tx.opa ?: 0) + (tx.bop1 ?: 0) + (tx.pekoe ?: 0) + (tx.bop ?: 0) + (tx.bopf ?: 0) + (tx.eb ?: 0) + (tx.ffsp ?: 0) + (tx.ffexs ?: 0) + (tx.bop1A ?: 0) + (tx.dust ?: 0) + (tx.bm ?: 0) + (tx.bp ?: 0) + (tx.refusedTea ?: 0) + (tx.gtBopf ?: 0) + (tx.gtOp ?: 0) + (tx.gtOpa ?: 0)},
                             diff=${(tx.sourceQty ?: 0) - totalDist}">
                         <td>
                             <div class="timestamp-main" th:text="${tx.date}">12 Jun 2025</div>
@@ -820,6 +908,9 @@
                                 <span th:if="${tx.bm > 0}" class="dist-badge" th:text="'BM +' + ${tx.bm}"></span>
                                 <span th:if="${tx.bp > 0}" class="dist-badge" th:text="'BP +' + ${tx.bp}"></span>
                                 <span th:if="${tx.refusedTea > 0}" class="dist-badge" th:text="'REFUSE +' + ${tx.refusedTea}"></span>
+                                <span th:if="${tx.gtBopf != null and tx.gtBopf > 0}" class="dist-badge" th:text="'GT BOPF +' + ${tx.gtBopf}"></span>
+                                <span th:if="${tx.gtOp != null and tx.gtOp > 0}" class="dist-badge" th:text="'GT OP +' + ${tx.gtOp}"></span>
+                                <span th:if="${tx.gtOpa != null and tx.gtOpa > 0}" class="dist-badge" th:text="'GT OPA +' + ${tx.gtOpa}"></span>
                             </div>
                         </td>
                         <td>
@@ -939,26 +1030,44 @@
         updateBalance();
     });
 
-    // ── Balance update ──
+    function clearTargetInputs() {
+        targetInputs.forEach(inp => { inp.value = ''; });
+        updateBalance();
+    }
+
+    // ── Balance update (informational only) ──
     function updateBalance() {
         const sourceVal = parseFloat(sourceInput.value) || 0;
         let targetTotal = 0;
-        targetInputs.forEach(inp => targetTotal += parseFloat(inp.value) || 0);
+        targetInputs.forEach(inp => {
+            const v = parseFloat(inp.value) || 0;
+            targetTotal += v;
+            const tile = inp.closest('.grade-tile');
+            if (tile) tile.classList.toggle('has-value', v > 0);
+        });
 
         requiredLabel.textContent = sourceVal.toFixed(2);
         calcLabel.textContent = targetTotal.toFixed(2);
 
         const balanceStrip = document.querySelector('.balance-strip');
         const hasInput = sourceVal > 0 || targetTotal > 0;
-        const balanced = Math.abs(sourceVal - targetTotal) < 0.01 && sourceVal > 0;
+        const diff = targetTotal - sourceVal;
+        const balanced = Math.abs(diff) < 0.01 && sourceVal > 0;
 
-        if (!hasInput || balanced) {
+        if (!hasInput) {
             balanceStrip.style.display = 'none';
         } else {
             balanceStrip.style.display = 'flex';
-            calcLabel.className = 'bal-current bad';
-            balIndicator.className = 'balance-status-indicator bad';
-            balIndicator.innerHTML = '<i class="fas fa-times-circle"></i> Mismatch';
+            if (balanced) {
+                calcLabel.className = 'bal-current ok';
+                balIndicator.className = 'balance-status-indicator ok';
+                balIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Balanced';
+            } else {
+                const sign = diff > 0 ? '+' : '';
+                calcLabel.className = 'bal-current ok';
+                balIndicator.className = 'balance-status-indicator info';
+                balIndicator.innerHTML = `<i class="fas fa-scale-balanced"></i> Variance: ${sign}${diff.toFixed(2)} KG`;
+            }
         }
     }
 
@@ -968,19 +1077,17 @@
 
     document.getElementById('txForm').addEventListener('submit', function (e) {
         const sourceVal = parseFloat(sourceInput.value) || 0;
-        let targetTotal = 0;
         let hasNegative = sourceVal <= 0;
         targetInputs.forEach(inp => {
             const v = parseFloat(inp.value) || 0;
             if (v < 0) hasNegative = true;
-            targetTotal += v;
         });
-        if (hasNegative || Math.abs(sourceVal - targetTotal) >= 0.01) {
+        if (hasNegative) {
             e.preventDefault();
             Swal.fire({
                 icon: 'error',
-                title: 'Mass Balance Mismatch',
-                text: `Distributed total (${targetTotal.toFixed(2)} KG) must equal removed quantity (${sourceVal.toFixed(2)} KG), with non-negative values.`,
+                title: 'Invalid Quantity',
+                text: 'Removed quantity must be greater than 0 and target quantities cannot be negative.',
                 confirmButtonColor: '#1a4a35'
             });
         }
